@@ -37,7 +37,7 @@ export const CodingInterview = () => {
     if (!token) return;
 
     try {
-      const res = await axios.get('http://localhost:5000/api/coding/challenges', {
+      const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/coding/challenges', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -119,7 +119,7 @@ export const CodingInterview = () => {
 
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/coding/submit', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/coding/submit', {
         challengeId: selectedChallenge ? selectedChallenge._id : null,
         code,
         language

@@ -29,7 +29,7 @@ export const NotificationProvider = ({ children }) => {
     if (!token) return;
 
     try {
-      const res = await axios.get('http://localhost:5000/api/notifications', {
+      const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/notifications', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -46,7 +46,7 @@ export const NotificationProvider = ({ children }) => {
     if (!token) return;
 
     try {
-      const res = await axios.put(`http://localhost:5000/api/notifications/${id}/read`, {}, {
+      const res = await axios.put(`https://interviewiq-ai-pga1.onrender.com/api/notifications/${id}/read`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -63,7 +63,7 @@ export const NotificationProvider = ({ children }) => {
     if (!token) return;
 
     try {
-      const res = await axios.put('http://localhost:5000/api/notifications/read-all', {}, {
+      const res = await axios.put('https://interviewiq-ai-pga1.onrender.com/api/notifications/read-all', {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {

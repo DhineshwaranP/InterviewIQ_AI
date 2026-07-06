@@ -31,7 +31,7 @@ export const ResumeUpload = () => {
     if (!token) return;
 
     try {
-      const res = await axios.get('http://localhost:5000/api/resume/history', {
+      const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/resume/history', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -71,7 +71,7 @@ export const ResumeUpload = () => {
     addToast('Uploading', 'Processing resume parser and ATS algorithms...', 'info');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/resume/upload', formData, {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/resume/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
           Authorization: `Bearer ${token}`

@@ -84,7 +84,7 @@ export const MockInterviewSession = () => {
     setSubmitting(true);
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/mock/start', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/mock/start', {
         company,
         role,
         type
@@ -126,7 +126,7 @@ export const MockInterviewSession = () => {
 
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/mock/submit', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/mock/submit', {
         sessionId,
         questionId: questions[currentIdx]._id,
         userAnswer: answer || 'No answer provided.'
@@ -158,7 +158,7 @@ export const MockInterviewSession = () => {
     setSubmittingComplete(true);
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/mock/complete', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/mock/complete', {
         sessionId
       }, {
         headers: { Authorization: `Bearer ${token}` }

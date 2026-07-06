@@ -58,7 +58,7 @@ export const Dashboard = () => {
       if (!token) return;
 
       try {
-        const res = await axios.get('http://localhost:5000/api/dashboard/stats', {
+        const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/dashboard/stats', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.data.success) {

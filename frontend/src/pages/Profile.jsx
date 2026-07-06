@@ -35,8 +35,8 @@ export const Profile = () => {
 
       try {
         const [mocksRes, codingRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/mock/history', { headers: { Authorization: `Bearer ${token}` } }),
-          axios.get('http://localhost:5000/api/coding/history', { headers: { Authorization: `Bearer ${token}` } })
+          axios.get('https://interviewiq-ai-pga1.onrender.com/api/mock/history', { headers: { Authorization: `Bearer ${token}` } }),
+          axios.get('https://interviewiq-ai-pga1.onrender.com/api/coding/history', { headers: { Authorization: `Bearer ${token}` } })
         ]);
 
         if (mocksRes.data.success) {

@@ -16,7 +16,7 @@ export const AuthProvider = ({ children }) => {
       if (token) {
         try {
           axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-          const res = await axios.get('http://localhost:5000/api/auth/me');
+          const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/auth/me');
           if (res.data.success) {
             setUser(res.data.user);
           } else {
@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }) => {
   // Log in
   const login = async (email, password) => {
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/auth/login', { email, password });
       if (res.data.success) {
         localStorage.setItem('token', res.data.token);
         setToken(res.data.token);
@@ -55,7 +55,7 @@ export const AuthProvider = ({ children }) => {
   // Register
   const register = async (name, email, password) => {
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/register', { name, email, password });
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/auth/register', { name, email, password });
       if (res.data.success) {
         localStorage.setItem('token', res.data.token);
         setToken(res.data.token);
@@ -84,7 +84,7 @@ export const AuthProvider = ({ children }) => {
   // Forgot password
   const forgotPassword = async (email) => {
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/forgot-password', { email });
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/auth/forgot-password', { email });
       if (res.data.success) {
         addToast('Success', 'Reset code generated successfully.', 'success');
         return { success: true, resetToken: res.data.resetToken };
@@ -99,7 +99,7 @@ export const AuthProvider = ({ children }) => {
   // Reset password
   const resetPassword = async (resetToken, password) => {
     try {
-      const res = await axios.post(`http://localhost:5000/api/auth/reset-password/${resetToken}`, { password });
+      const res = await axios.post(`https://interviewiq-ai-pga1.onrender.com/api/auth/reset-password/${resetToken}`, { password });
       if (res.data.success) {
         addToast('Success', 'Your password was successfully updated.', 'success');
         return { success: true };
@@ -114,12 +114,12 @@ export const AuthProvider = ({ children }) => {
   // Verify email
   const verifyEmail = async (verificationToken) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/auth/verify-email/${verificationToken}`);
+      const res = await axios.get(`https://interviewiq-ai-pga1.onrender.com/api/auth/verify-email/${verificationToken}`);
       if (res.data.success) {
         addToast('Verified!', 'Your email is now verified.', 'success');
         // Refresh profile if logged in
         if (token) {
-          const profile = await axios.get('http://localhost:5000/api/auth/me');
+          const profile = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/auth/me');
           if (profile.data.success) {
             setUser(profile.data.user);
           }
@@ -137,7 +137,7 @@ export const AuthProvider = ({ children }) => {
   const syncProfile = async () => {
     if (token) {
       try {
-        const res = await axios.get('http://localhost:5000/api/auth/me');
+        const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/auth/me');
         if (res.data.success) {
           setUser(res.data.user);
         }

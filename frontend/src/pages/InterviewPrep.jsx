@@ -31,7 +31,7 @@ export const InterviewPrep = () => {
     if (!token) return;
 
     try {
-      const res = await axios.get('http://localhost:5000/api/company/saved', {
+      const res = await axios.get('https://interviewiq-ai-pga1.onrender.com/api/company/saved', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -61,7 +61,7 @@ export const InterviewPrep = () => {
 
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/company/prep', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/company/prep', {
         company: targetCompany,
         role: targetRole
       }, {
@@ -89,7 +89,7 @@ export const InterviewPrep = () => {
 
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/company/save', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/company/save', {
         company,
         role
       }, {
@@ -108,7 +108,7 @@ export const InterviewPrep = () => {
   const handleUnsavePrep = async (savedComp, savedRol) => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.delete('http://localhost:5000/api/company/save', {
+      const res = await axios.delete('https://interviewiq-ai-pga1.onrender.com/api/company/save', {
         headers: { Authorization: `Bearer ${token}` },
         data: { company: savedComp, role: savedRol }
       });

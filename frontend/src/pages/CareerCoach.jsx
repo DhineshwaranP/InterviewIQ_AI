@@ -27,7 +27,7 @@ export const CareerCoach = () => {
 
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://localhost:5000/api/coach/roadmap', {
+      const res = await axios.post('https://interviewiq-ai-pga1.onrender.com/api/coach/roadmap', {
         targetRole: role
       }, {
         headers: { Authorization: `Bearer ${token}` }
